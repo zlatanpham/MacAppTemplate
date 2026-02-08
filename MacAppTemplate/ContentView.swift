@@ -51,11 +51,10 @@ struct ContentView: View {
     private var footerView: some View {
         HStack {
             Button("Settings...") {
-                if let appDelegate = NSApp.delegate as? AppDelegate {
-                    appDelegate.showSettings()
-                }
+                AppDelegate.shared?.showSettings()
             }
             .buttonStyle(.borderless)
+            .keyboardShortcut(",", modifiers: .command)
 
             Spacer()
 
